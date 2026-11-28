@@ -6,12 +6,11 @@ on:
 jobs:
   firmware:
     runs-on: ubuntu-latest
-    container: espressif/idf:release-v5.3
     steps:
       - uses: actions/checkout@v4
-      - name: Configure ESP32 target
-        working-directory: firmware
-        run: idf.py set-target esp32
-      - name: Build firmware
-        working-directory: firmware
-        run: idf.py build
+      - name: Build ESP32 firmware with ESP-IDF
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: release-v5.3
+          target: esp32
+          path: firmware
